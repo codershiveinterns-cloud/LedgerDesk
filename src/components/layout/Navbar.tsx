@@ -18,6 +18,8 @@ const NAV_LINKS: { route: AppRoute; label: string }[] = [
   { route: '/product', label: 'Product' },
   { route: '/blog', label: 'Blog' },
   { route: '/packages', label: 'Packages' },
+  { route: '/affiliate', label: 'Affiliate' },
+  { route: '/partner', label: 'Partner' },
   { route: '/contact', label: 'Contact' },
 ];
 

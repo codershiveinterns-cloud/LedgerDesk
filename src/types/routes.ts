@@ -3,7 +3,10 @@ export type AppRoute =
   | '/product'
   | '/blog'
   | '/packages'
+  | '/affiliate'
+  | '/partner'
   | '/contact'
+  | '/qa'
   | '/privacy-policy'
   | '/cookies'
   | '/refund-policy'
@@ -14,7 +17,10 @@ export const ROUTE_TITLES: Record<AppRoute, string> = {
   '/product': 'Product & Features | LedgerDesk',
   '/blog': 'Blog & Guides | LedgerDesk',
   '/packages': 'Packages (USD) | LedgerDesk',
+  '/affiliate': 'Affiliate Program | LedgerDesk',
+  '/partner': 'Partner Program | LedgerDesk',
   '/contact': 'Contact & Support | LedgerDesk',
+  '/qa': 'Q&A — Questions & Answers | LedgerDesk',
   '/privacy-policy': 'Privacy Policy | LedgerDesk',
   '/cookies': 'Cookies Policy | LedgerDesk',
   '/refund-policy': 'Refund Policy | LedgerDesk',
