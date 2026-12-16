@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, CreditCard, Crown, Gift, Sparkles } from 'lucide-react';
+import { Check, Crown, Gift, Sparkles } from 'lucide-react';
 import { FREE_TRIAL_INFO, USD_PACKAGES, type UsdPackage } from '../data/softwareContent';
 
 interface PackagesPageProps {
@@ -183,22 +183,6 @@ export function PackagesPage({ onSelectPlan }: PackagesPageProps) {
                   ))}
                 </ul>
               </div>
-
-              <button
-                type="button"
-                onClick={() =>
-                  onSelectPlan(`${pkg.name} — ${price}${period} (${isYearly ? 'Yearly' : 'Monthly'})`)
-                }
-                className={`w-full inline-flex items-center justify-center gap-2 rounded-lg text-xs font-semibold px-4 py-2.5 transition-colors cursor-pointer ${
-                  pkg.recommended
-                    ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-xs'
-                    : 'border hover:bg-slate-500/10'
-                }`}
-                style={!pkg.recommended ? { borderColor: 'var(--border-strong)' } : undefined}
-              >
-                <CreditCard className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{pkg.ctaLabel}</span>
-              </button>
             </div>
           );
         })}
