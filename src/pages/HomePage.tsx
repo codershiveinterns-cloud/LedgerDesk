@@ -6,7 +6,6 @@ import {
   CheckCircle2,
   ChevronDown,
   DatabaseBackup,
-  Download,
   FileSpreadsheet,
   FileText,
   Gift,
@@ -23,7 +22,6 @@ import type { AppRoute } from '../types/routes';
 
 interface HomePageProps {
   onNavigate: (route: AppRoute) => void;
-  onOpenDownloadModal: () => void;
   onZoomImage: (img: { src: string; title: string }) => void;
 }
 
@@ -173,7 +171,6 @@ const FAQS = [
 
 export function HomePage({
   onNavigate,
-  onOpenDownloadModal,
   onZoomImage,
 }: HomePageProps) {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
@@ -205,20 +202,21 @@ export function HomePage({
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
                 type="button"
-                onClick={onOpenDownloadModal}
-                className="inline-flex items-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-6 py-3.5 shadow-sm transition-colors cursor-pointer"
-              >
-                <Download className="w-4 h-4" aria-hidden="true" />
-                <span>Download Now (.exe)</span>
-              </button>
-
-              <button
-                type="button"
                 onClick={() => onNavigate('/packages')}
                 className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-5 py-3.5 shadow-sm transition-colors cursor-pointer"
               >
                 <Sparkles className="w-4 h-4" aria-hidden="true" />
                 <span>Start 7-day Free Trial</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onNavigate('/product')}
+                className="inline-flex items-center gap-2 rounded-xl border text-sm font-semibold px-5 py-3.5 hover:bg-slate-500/10 transition-colors cursor-pointer"
+                style={{ borderColor: 'var(--border-strong)' }}
+              >
+                <span>Explore Product</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
 
@@ -547,21 +545,21 @@ export function HomePage({
               <span>{SITE_INFO.platforms}</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold">
-              Download {SITE_INFO.softwareName} for Windows Today
+              Ready to Use {SITE_INFO.softwareName} on Windows?
             </h2>
             <p className="text-xs sm:text-sm text-blue-100">
-              Need help or custom licensing? Email {SITE_INFO.contactEmail}
+              Use the Download Now button in the top navbar to install, or email {SITE_INFO.contactEmail}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <button
               type="button"
-              onClick={onOpenDownloadModal}
+              onClick={() => onNavigate('/packages')}
               className="inline-flex items-center gap-2 rounded-xl bg-white text-blue-700 hover:bg-blue-50 px-5 py-3 text-xs sm:text-sm font-bold shadow-sm cursor-pointer"
             >
-              <Download className="w-4 h-4" aria-hidden="true" />
-              <span>Download Now (.exe)</span>
+              <Sparkles className="w-4 h-4" aria-hidden="true" />
+              <span>View USD Plans</span>
             </button>
             <a
               href={`mailto:${SITE_INFO.contactEmail}`}

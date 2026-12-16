@@ -5,7 +5,6 @@ import {
   Building2,
   Check,
   Crown,
-  Download,
   Handshake,
   Send,
   ShieldCheck,
@@ -14,7 +13,6 @@ import { SITE_INFO } from '../config/release';
 
 interface PartnerPageProps {
   onNotify: (msg: string, tone?: 'success' | 'info') => void;
-  onOpenDownloadModal: () => void;
 }
 
 const PARTNER_TIERS = [
@@ -88,7 +86,7 @@ const PARTNER_BENEFITS = [
   },
 ];
 
-export function PartnerPage({ onNotify, onOpenDownloadModal }: PartnerPageProps) {
+export function PartnerPage({ onNotify }: PartnerPageProps) {
   const [firmName, setFirmName] = useState('');
   const [email, setEmail] = useState('');
   const [region, setRegion] = useState('');
@@ -132,15 +130,6 @@ export function PartnerPage({ onNotify, onOpenDownloadModal }: PartnerPageProps)
             >
               <span>Apply to Become a Partner</span>
             </a>
-            <button
-              type="button"
-              onClick={onOpenDownloadModal}
-              className="inline-flex items-center gap-2 rounded-xl border text-sm font-semibold px-4 py-3 hover:bg-slate-500/10 cursor-pointer"
-              style={{ borderColor: 'var(--border-strong)' }}
-            >
-              <Download className="w-4 h-4" aria-hidden="true" />
-              <span>Download Demo (.exe)</span>
-            </button>
           </div>
         </div>
 

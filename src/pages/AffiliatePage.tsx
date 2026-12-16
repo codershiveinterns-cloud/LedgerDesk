@@ -2,7 +2,6 @@ import { useState } from 'react';
 import {
   CheckCircle2,
   DollarSign,
-  Download,
   Megaphone,
   Send,
   Share2,
@@ -13,7 +12,6 @@ import { SITE_INFO } from '../config/release';
 
 interface AffiliatePageProps {
   onNotify: (msg: string, tone?: 'success' | 'info') => void;
-  onOpenDownloadModal: () => void;
 }
 
 const STATS = [
@@ -68,7 +66,7 @@ const BENEFITS = [
   },
 ];
 
-export function AffiliatePage({ onNotify, onOpenDownloadModal }: AffiliatePageProps) {
+export function AffiliatePage({ onNotify }: AffiliatePageProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [channel, setChannel] = useState('');
@@ -110,15 +108,6 @@ export function AffiliatePage({ onNotify, onOpenDownloadModal }: AffiliatePagePr
             >
               <span>Become an Affiliate</span>
             </a>
-            <button
-              type="button"
-              onClick={onOpenDownloadModal}
-              className="inline-flex items-center gap-2 rounded-xl border text-sm font-semibold px-4 py-3 hover:bg-slate-500/10 cursor-pointer"
-              style={{ borderColor: 'var(--border-strong)' }}
-            >
-              <Download className="w-4 h-4" aria-hidden="true" />
-              <span>Download Software (.exe)</span>
-            </button>
           </div>
         </div>
 

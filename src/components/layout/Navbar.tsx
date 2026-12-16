@@ -10,7 +10,7 @@ interface NavbarProps {
   onNavigate: (route: AppRoute) => void;
   theme: ThemePreference;
   onChangeTheme: (t: ThemePreference) => void;
-  onOpenDownloadModal: () => void;
+  onDownloadNotify: () => void;
 }
 
 const NAV_LINKS: { route: AppRoute; label: string }[] = [
@@ -28,7 +28,7 @@ export function Navbar({
   onNavigate,
   theme,
   onChangeTheme,
-  onOpenDownloadModal,
+  onDownloadNotify,
 }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -127,14 +127,16 @@ export function Navbar({
             })}
           </div>
 
-          <button
-            type="button"
-            onClick={onOpenDownloadModal}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 shadow-xs transition-colors cursor-pointer"
+          <a
+            href={SITE_INFO.directExeUrl}
+            download={SITE_INFO.exeFilename}
+            rel="noopener noreferrer"
+            onClick={onDownloadNotify}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 shadow-xs transition-colors"
           >
             <Download className="w-4 h-4" aria-hidden="true" />
             <span>Download Now</span>
-          </button>
+          </a>
 
           <button
             type="button"

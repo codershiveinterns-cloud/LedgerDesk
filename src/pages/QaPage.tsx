@@ -1,10 +1,6 @@
 import { useMemo, useState } from 'react';
-import { ChevronDown, Download, HelpCircle, Mail, Search } from 'lucide-react';
+import { ChevronDown, HelpCircle, Mail, Search } from 'lucide-react';
 import { SITE_INFO } from '../config/release';
-
-interface QaPageProps {
-  onOpenDownloadModal: () => void;
-}
 
 interface QaItem {
   category: 'General & Setup' | 'Invoicing & GST' | 'Accounting & Reports' | 'Security & Licensing';
@@ -75,7 +71,7 @@ const QA_ITEMS: QaItem[] = [
   },
 ];
 
-export function QaPage({ onOpenDownloadModal }: QaPageProps) {
+export function QaPage() {
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState<string>('All');
   const [openIdx, setOpenIdx] = useState<number | null>(0);
@@ -94,7 +90,7 @@ export function QaPage({ onOpenDownloadModal }: QaPageProps) {
   return (
     <div className="w-full space-y-8">
       <section
-        className="card-surface rounded-2xl border p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4"
+        className="card-surface rounded-2xl border p-6 sm:p-8"
         style={{ background: 'var(--hero-bg)', borderColor: 'var(--border-default)' }}
       >
         <div className="space-y-1.5">
@@ -109,15 +105,6 @@ export function QaPage({ onOpenDownloadModal }: QaPageProps) {
             Answers to common questions about installation, offline SQLite accounting, GST invoices, reports, backups, and licensing.
           </p>
         </div>
-
-        <button
-          type="button"
-          onClick={onOpenDownloadModal}
-          className="inline-flex items-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 shrink-0 cursor-pointer"
-        >
-          <Download className="w-4 h-4" aria-hidden="true" />
-          <span>Download Now (.exe)</span>
-        </button>
       </section>
 
       {/* Search & Category Filter */}

@@ -1,9 +1,8 @@
-import { CheckCircle2, Download } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import { SITE_INFO } from '../config/release';
 import { EXTRA_GALLERY, PRODUCT_MODULES } from '../data/softwareContent';
 
 interface ProductPageProps {
-  onOpenDownloadModal: () => void;
   onZoomImage: (img: { src: string; title: string }) => void;
 }
 
@@ -37,12 +36,12 @@ const CAPABILITY_GROUPS = [
   },
 ];
 
-export function ProductPage({ onOpenDownloadModal, onZoomImage }: ProductPageProps) {
+export function ProductPage({ onZoomImage }: ProductPageProps) {
   return (
     <div className="space-y-10">
       {/* Header */}
       <section
-        className="card-surface rounded-2xl border p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4"
+        className="card-surface rounded-2xl border p-6 sm:p-8"
         style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
       >
         <div className="space-y-1.5">
@@ -53,14 +52,6 @@ export function ProductPage({ onOpenDownloadModal, onZoomImage }: ProductPagePro
             All modules below are included inside the {SITE_INFO.softwareName} Windows desktop application—no online Buy Now checkout required.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={onOpenDownloadModal}
-          className="inline-flex items-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 shrink-0 cursor-pointer"
-        >
-          <Download className="w-4 h-4" aria-hidden="true" />
-          <span>Download Now (.exe)</span>
-        </button>
       </section>
 
       {/* Available Modules Cards */}

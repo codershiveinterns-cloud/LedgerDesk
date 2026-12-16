@@ -1,13 +1,12 @@
 import { useState } from 'react';
-import { Copy, Download, Mail, Send } from 'lucide-react';
+import { Copy, Mail, Send } from 'lucide-react';
 import { SITE_INFO } from '../config/release';
 
 interface ContactPageProps {
   onNotify: (msg: string, tone?: 'success' | 'info') => void;
-  onOpenDownloadModal: () => void;
 }
 
-export function ContactPage({ onNotify, onOpenDownloadModal }: ContactPageProps) {
+export function ContactPage({ onNotify }: ContactPageProps) {
   const [contactName, setContactName] = useState('');
   const [contactEmail, setContactEmail] = useState('');
   const [contactMsg, setContactMsg] = useState('');
@@ -62,24 +61,9 @@ export function ContactPage({ onNotify, onOpenDownloadModal }: ContactPageProps)
               <Copy className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           </div>
-
-          <div
-            className="rounded-xl border p-4 space-y-2.5 text-xs"
-            style={{ backgroundColor: 'var(--bg-subtle)', borderColor: 'var(--border-default)' }}
-          >
-            <div className="font-semibold">Need the desktop installer?</div>
-            <p style={{ color: 'var(--text-secondary)' }}>
-              Download {SITE_INFO.softwareName} for Windows and activate your 7-day trial directly inside the app.
-            </p>
-            <button
-              type="button"
-              onClick={onOpenDownloadModal}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white px-3.5 py-2 font-semibold cursor-pointer"
-            >
-              <Download className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Download Now (.exe)</span>
-            </button>
-          </div>
+          <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+            To install {SITE_INFO.softwareName} for Windows, use the <strong>Download Now</strong> button in the top navbar.
+          </p>
         </div>
 
         <form onSubmit={handleSubmit} className="md:col-span-7 space-y-3.5 text-xs sm:text-sm">

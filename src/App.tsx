@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
-import { BarChart3, Download, HelpCircle, Mail } from 'lucide-react';
+import { BarChart3, HelpCircle, Mail } from 'lucide-react';
 import { SITE_INFO } from './config/release';
 import { LEGAL_DOCS } from './data/softwareContent';
 import { normalizeRoute, ROUTE_TITLES, type AppRoute } from './types/routes';
 import { Navbar, type ThemePreference } from './components/layout/Navbar';
-import { DownloadExeModal } from './components/modals/DownloadExeModal';
 import { ModalDialog } from './components/ui/ModalDialog';
 import { ToastRegion, type ToastItem } from './components/ui/ToastRegion';
 import { HomePage } from './pages/HomePage';
@@ -34,7 +33,6 @@ export function App() {
     normalizeRoute(window.location.pathname)
   );
   const [theme, setTheme] = useState<ThemePreference>(getInitialTheme);
-  const [downloadModalOpen, setDownloadModalOpen] = useState(false);
   const [selectedPlanLabel, setSelectedPlanLabel] = useState<string | null>(null);
   const [zoomImage, setZoomImage] = useState<{ src: string; title: string } | null>(null);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
@@ -47,14 +45,7 @@ export function App() {
     }, 4500);
   }, []);
 
-  const handleDownloadNow = useCallback(() => {
-    const link = document.createElement('a');
-    link.href = SITE_INFO.directExeUrl;
-    link.setAttribute('download', SITE_INFO.exeFilename);
-    link.rel = 'noopener noreferrer';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+  const handleDownloadNotify = useCallback(() => {
     notify(`Downloading ${SITE_INFO.exeFilename} (${SITE_INFO.releaseVersion})...`, 'success');
   }, [notify]);
 
@@ -120,50 +111,35 @@ export function App() {
         onNavigate={navigate}
         theme={theme}
         onChangeTheme={setTheme}
-        onOpenDownloadModal={handleDownloadNow}
+        onDownloadNotify={handleDownloadNotify}
       />
 
       <main id="main-content" tabIndex={-1} className="flex-1 w-full">
         {currentRoute === '/' && (
           <HomePage
             onNavigate={navigate}
-            onOpenDownloadModal={handleDownloadNow}
             onZoomImage={setZoomImage}
           />
         )}
         {currentRoute !== '/' && (
           <div className="w-full px-4 sm:px-8 lg:px-12 py-8 sm:py-10">
             {currentRoute === '/product' && (
-              <ProductPage
-                onOpenDownloadModal={handleDownloadNow}
-                onZoomImage={setZoomImage}
-              />
+              <ProductPage onZoomImage={setZoomImage} />
             )}
             {currentRoute === '/blog' && <BlogPage />}
             {currentRoute === '/packages' && (
               <PackagesPage onSelectPlan={setSelectedPlanLabel} />
             )}
             {currentRoute === '/affiliate' && (
-              <AffiliatePage
-                onNotify={notify}
-                onOpenDownloadModal={handleDownloadNow}
-              />
+              <AffiliatePage onNotify={notify} />
             )}
             {currentRoute === '/partner' && (
-              <PartnerPage
-                onNotify={notify}
-                onOpenDownloadModal={handleDownloadNow}
-              />
+              <PartnerPage onNotify={notify} />
             )}
             {currentRoute === '/contact' && (
-              <ContactPage
-                onNotify={notify}
-                onOpenDownloadModal={handleDownloadNow}
-              />
+              <ContactPage onNotify={notify} />
             )}
-            {currentRoute === '/qa' && (
-              <QaPage onOpenDownloadModal={handleDownloadNow} />
-            )}
+            {currentRoute === '/qa' && <QaPage />}
             {currentRoute === '/privacy-policy' && (
               <LegalPage doc={LEGAL_DOCS.privacy} onNavigate={navigate} />
             )}
@@ -183,7 +159,7 @@ export function App() {
       {/* Expanded Multi-Column Professional Footer */}
       <footer className="w-full bg-slate-900 text-slate-300 border-t border-slate-800 px-4 sm:px-8 lg:px-12 pt-12 pb-8">
         <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-slate-800">
-          {/* Col 1: Brand & Download */}
+          {/* Col 1: Brand & Q&A */}
           <div className="lg:col-span-4 space-y-4">
             <a
               href="/"
@@ -198,15 +174,7 @@ export function App() {
             <p className="text-xs leading-relaxed text-slate-400 max-w-sm">
               {SITE_INFO.subtitle}. Built with Electron, React, TypeScript, Node.js, SQLite &amp; Prisma ORM for reliable offline accounting on Windows.
             </p>
-            <div className="flex flex-wrap items-center gap-2.5 pt-1">
-              <button
-                type="button"
-                onClick={handleDownloadNow}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-4 py-2.5 cursor-pointer"
-              >
-                <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Download Now (.exe)</span>
-              </button>
+            <div className="pt-1">
               <button
                 type="button"
                 onClick={() => navigate('/qa')}
@@ -294,7 +262,7 @@ export function App() {
         open={Boolean(selectedPlanLabel)}
         onClose={() => setSelectedPlanLabel(null)}
         title={selectedPlanLabel ?? 'Plan Selection'}
-        subtitle={`Install ${SITE_INFO.softwareName} (.exe) or contact ${SITE_INFO.contactEmail} to activate`}
+        subtitle={`Use the top Download Now button to install ${SITE_INFO.softwareName} or contact ${SITE_INFO.contactEmail}`}
         maxWidthClass="max-w-lg"
       >
         {selectedPlanLabel && (
@@ -305,7 +273,7 @@ export function App() {
             >
               <div className="font-semibold">Selected Option: {selectedPlanLabel}</div>
               <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-                Install the Windows desktop software (.exe) to start your 7-day free trial immediately, or email{' '}
+                Click <strong>Download Now</strong> in the top navbar to get the installer and start your 7-day free trial, or email{' '}
                 <a
                   href={`mailto:${SITE_INFO.contactEmail}?subject=${encodeURIComponent(`License Request: ${selectedPlanLabel}`)}`}
                   className="font-semibold text-blue-600 dark:text-blue-400 hover:underline"
@@ -316,35 +284,25 @@ export function App() {
               </p>
             </div>
             <div className="flex flex-wrap justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setSelectedPlanLabel(null)}
+                className="rounded-lg border px-4 py-2 text-xs font-semibold hover:bg-slate-500/10 cursor-pointer"
+                style={{ borderColor: 'var(--border-strong)' }}
+              >
+                Close
+              </button>
               <a
                 href={`mailto:${SITE_INFO.contactEmail}?subject=${encodeURIComponent(`License Request: ${selectedPlanLabel}`)}`}
-                className="inline-flex items-center gap-1.5 rounded-lg border px-4 py-2.5 text-xs font-semibold hover:bg-slate-500/10"
-                style={{ borderColor: 'var(--border-strong)' }}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 text-xs font-semibold"
               >
                 <Mail className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Email {SITE_INFO.contactEmail}</span>
               </a>
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedPlanLabel(null);
-                  handleDownloadNow();
-                }}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 text-xs font-semibold cursor-pointer"
-              >
-                <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Download Now (.exe)</span>
-              </button>
             </div>
           </div>
         )}
       </ModalDialog>
-
-      <DownloadExeModal
-        open={downloadModalOpen}
-        onClose={() => setDownloadModalOpen(false)}
-        onNotify={notify}
-      />
 
       <ToastRegion
         toasts={toasts}
