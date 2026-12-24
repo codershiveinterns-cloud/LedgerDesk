@@ -24,7 +24,7 @@ const STEPS = [
   {
     step: '01',
     title: 'Join Affiliate Program',
-    desc: 'Submit your affiliate details below or email sushilcodershive@gmail.com to get approved.',
+    desc: 'Submit your affiliate details below or email support@ultraledgerdesk.com to get approved.',
   },
   {
     step: '02',
@@ -62,7 +62,7 @@ const BENEFITS = [
   {
     icon: ShieldCheck,
     title: 'Dedicated Partner Support',
-    desc: 'Direct email assistance for affiliates and content creators at sushilcodershive@gmail.com.',
+    desc: 'Direct email assistance for affiliates and content creators at support@ultraledgerdesk.com.',
   },
 ];
 

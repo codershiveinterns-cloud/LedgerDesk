@@ -56,7 +56,7 @@ const PARTNER_TIERS = [
       'Everything in Gold Partner tier',
       'Regional / vertical market focus',
       'Centralized license expiry & module management',
-      'Direct coordination via sushilcodershive@gmail.com',
+      'Direct coordination via support@ultraledgerdesk.com',
     ],
     recommended: false,
     cta: 'Become Exclusive Partner',
@@ -82,7 +82,7 @@ const PARTNER_BENEFITS = [
   {
     icon: ShieldCheck,
     title: 'Dedicated Partner Assistance',
-    desc: 'Direct guidance for demos, installations, and backup workflows at sushilcodershive@gmail.com.',
+    desc: 'Direct guidance for demos, installations, and backup workflows at support@ultraledgerdesk.com.',
   },
 ];
 

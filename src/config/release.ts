@@ -11,7 +11,7 @@ export interface InstallerFile {
 export const SITE_INFO = {
   softwareName: 'LedgerDesk',
   subtitle: 'Desktop Accounting & Invoice Generator Software',
-  contactEmail: 'sushilcodershive@gmail.com',
+  contactEmail: 'support@ultraledgerdesk.com',
   directExeUrl:
     'https://github.com/codershiveinterns-cloud/LedgerDeskDesktop/releases/download/v0.1.0/LedgerDesk-Setup.exe',
   exeFilename: 'LedgerDesk-Setup.exe',

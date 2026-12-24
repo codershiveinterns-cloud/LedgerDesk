@@ -28,8 +28,8 @@ export const LEGAL_DOCS: Record<LegalDoc['id'], LegalDoc> = {
     updated: 'December 2026',
     points: [
       'LedgerDesk runs locally on your Windows desktop using offline SQLite storage. Your invoices, customer ledgers, and accounting entries stay on your own device and are never uploaded to external servers.',
-      'This website does not collect personal data except when you voluntarily email us at sushilcodershive@gmail.com for software licensing or support.',
-      'For any privacy or data questions, contact sushilcodershive@gmail.com.',
+      'This website does not collect personal data except when you voluntarily email us at support@ultraledgerdesk.com for software licensing or support.',
+      'For any privacy or data questions, contact support@ultraledgerdesk.com.',
     ],
   },
   cookies: {
@@ -47,7 +47,7 @@ export const LEGAL_DOCS: Record<LegalDoc['id'], LegalDoc> = {
     updated: 'December 2026',
     points: [
       'All software packages (Starter, Professional, and Enterprise) are billed in USD, with a 7-day free trial available before choosing a paid plan.',
-      'If you experience technical issues that cannot be resolved by our support team within 7 days of license activation, you may request a refund review by emailing sushilcodershive@gmail.com with your license details.',
+      'If you experience technical issues that cannot be resolved by our support team within 7 days of license activation, you may request a refund review by emailing support@ultraledgerdesk.com with your license details.',
       'Once a license key is verified as deactivated, approved refunds are processed back to the original payment method.',
     ],
   },
@@ -59,7 +59,7 @@ export const LEGAL_DOCS: Record<LegalDoc['id'], LegalDoc> = {
       'LedgerDesk is licensed per company workspace or multi-company seat as specified in your selected USD package.',
       'Unauthorized redistribution, reverse engineering, or bypassing Super Admin license controls is prohibited.',
       'Users are responsible for maintaining regular local SQLite backups using the built-in Backup & Restore feature.',
-      'Support and licensing inquiries are handled via sushilcodershive@gmail.com.',
+      'Support and licensing inquiries are handled via support@ultraledgerdesk.com.',
     ],
   },
 };
