@@ -49,7 +49,7 @@ export function ProductPage({ onZoomImage }: ProductPageProps) {
             Product &amp; Available Modules
           </h1>
           <p className="text-xs sm:text-sm max-w-2xl" style={{ color: 'var(--text-secondary)' }}>
-            All modules below are included inside the {SITE_INFO.softwareName} Windows desktop application—no online Buy Now checkout required.
+            All modules below are included inside the {SITE_INFO.softwareName} Windows desktop application. Start with a 7-day free trial or choose a Monthly/Yearly plan on the Packages page via ClickBank checkout.
           </p>
         </div>
       </section>
@@ -114,7 +114,7 @@ export function ProductPage({ onZoomImage }: ProductPageProps) {
 
       {/* Gallery Strip */}
       <section className="space-y-3">
-        <h2 className="text-base font-bold">Software Screenshots &amp; Visuals</h2>
+        <h2 className="text-base font-bold">Software Overview &amp; Feature Visuals</h2>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {EXTRA_GALLERY.map((img) => (
             <button

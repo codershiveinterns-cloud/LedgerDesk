@@ -15,6 +15,8 @@ import { PartnerPage } from './pages/PartnerPage';
 import { ContactPage } from './pages/ContactPage';
 import { QaPage } from './pages/QaPage';
 import { LegalPage } from './pages/LegalPage';
+import { SalesPage } from './pages/SalesPage';
+import { ThankYouPage } from './pages/ThankYouPage';
 
 const STORAGE_THEME_KEY = 'ledgerdesk-color-scheme';
 
@@ -33,7 +35,6 @@ export function App() {
     normalizeRoute(window.location.pathname)
   );
   const [theme, setTheme] = useState<ThemePreference>(getInitialTheme);
-  const [selectedPlanLabel, setSelectedPlanLabel] = useState<string | null>(null);
   const [zoomImage, setZoomImage] = useState<{ src: string; title: string } | null>(null);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
 
@@ -66,7 +67,19 @@ export function App() {
       setCurrentRoute(normalizeRoute(window.location.pathname));
     };
     window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
+    if (currentRoute === '/sales') {
+    return (
+      <>
+        <SalesPage onNavigate={navigate} onDownloadNotify={handleDownloadNotify} />
+        <ToastRegion
+          toasts={toasts}
+          onDismiss={(id) => setToasts((prev) => prev.filter((t) => t.id !== id))}
+        />
+      </>
+    );
+  }
+
+  return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
   useEffect(() => {
@@ -92,12 +105,36 @@ export function App() {
       }
     };
     window.addEventListener('storage', onStorage);
-    return () => window.removeEventListener('storage', onStorage);
+    if (currentRoute === '/sales') {
+    return (
+      <>
+        <SalesPage onNavigate={navigate} onDownloadNotify={handleDownloadNotify} />
+        <ToastRegion
+          toasts={toasts}
+          onDismiss={(id) => setToasts((prev) => prev.filter((t) => t.id !== id))}
+        />
+      </>
+    );
+  }
+
+  return () => window.removeEventListener('storage', onStorage);
   }, []);
 
   function handleFooterLink(e: React.MouseEvent<HTMLAnchorElement>, route: AppRoute) {
     e.preventDefault();
     navigate(route);
+  }
+
+  if (currentRoute === '/sales') {
+    return (
+      <>
+        <SalesPage onNavigate={navigate} onDownloadNotify={handleDownloadNotify} />
+        <ToastRegion
+          toasts={toasts}
+          onDismiss={(id) => setToasts((prev) => prev.filter((t) => t.id !== id))}
+        />
+      </>
+    );
   }
 
   return (
@@ -119,6 +156,7 @@ export function App() {
           <HomePage
             onNavigate={navigate}
             onZoomImage={setZoomImage}
+            onDownloadNotify={handleDownloadNotify}
           />
         )}
         {currentRoute !== '/' && (
@@ -128,7 +166,10 @@ export function App() {
             )}
             {currentRoute === '/blog' && <BlogPage />}
             {currentRoute === '/packages' && (
-              <PackagesPage onSelectPlan={setSelectedPlanLabel} />
+              <PackagesPage onNavigate={navigate} onDownloadNotify={handleDownloadNotify} />
+            )}
+            {currentRoute === '/thank-you' && (
+              <ThankYouPage onNavigate={navigate} onDownloadNotify={handleDownloadNotify} />
             )}
             {currentRoute === '/affiliate' && (
               <AffiliatePage onNotify={notify} />
@@ -253,53 +294,6 @@ export function App() {
               alt={zoomImage.title}
               className="w-full max-h-[70dvh] object-contain mx-auto rounded"
             />
-          </div>
-        )}
-      </ModalDialog>
-
-      {/* Plan / Free Trial Action Dialog */}
-      <ModalDialog
-        open={Boolean(selectedPlanLabel)}
-        onClose={() => setSelectedPlanLabel(null)}
-        title={selectedPlanLabel ?? 'Plan Selection'}
-        subtitle={`Use the top Download Now button to install ${SITE_INFO.softwareName} or contact ${SITE_INFO.contactEmail}`}
-        maxWidthClass="max-w-lg"
-      >
-        {selectedPlanLabel && (
-          <div className="space-y-4 text-xs sm:text-sm">
-            <div
-              className="rounded-xl border p-4 space-y-1.5"
-              style={{ backgroundColor: 'var(--bg-subtle)', borderColor: 'var(--border-default)' }}
-            >
-              <div className="font-semibold">Selected Option: {selectedPlanLabel}</div>
-              <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-                Click <strong>Download Now</strong> in the top navbar to get the installer and start your 7-day free trial, or email{' '}
-                <a
-                  href={`mailto:${SITE_INFO.contactEmail}?subject=${encodeURIComponent(`License Request: ${selectedPlanLabel}`)}`}
-                  className="font-semibold text-blue-600 dark:text-blue-400 hover:underline"
-                >
-                  {SITE_INFO.contactEmail}
-                </a>{' '}
-                for license activation.
-              </p>
-            </div>
-            <div className="flex flex-wrap justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => setSelectedPlanLabel(null)}
-                className="rounded-lg border px-4 py-2 text-xs font-semibold hover:bg-slate-500/10 cursor-pointer"
-                style={{ borderColor: 'var(--border-strong)' }}
-              >
-                Close
-              </button>
-              <a
-                href={`mailto:${SITE_INFO.contactEmail}?subject=${encodeURIComponent(`License Request: ${selectedPlanLabel}`)}`}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 text-xs font-semibold"
-              >
-                <Mail className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Email {SITE_INFO.contactEmail}</span>
-              </a>
-            </div>
           </div>
         )}
       </ModalDialog>

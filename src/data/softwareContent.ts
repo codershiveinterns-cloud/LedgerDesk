@@ -1,3 +1,6 @@
+import { CLICKBANK_CONFIG } from '../config/clickbank';
+import { SITE_INFO } from '../config/release';
+
 export interface ProductModuleCard {
   name: string;
   desc: string;
@@ -27,9 +30,12 @@ export const LEGAL_DOCS: Record<LegalDoc['id'], LegalDoc> = {
     title: 'Privacy Policy',
     updated: 'December 2026',
     points: [
-      'LedgerDesk runs locally on your Windows desktop using offline SQLite storage. Your invoices, customer ledgers, and accounting entries stay on your own device and are never uploaded to external servers.',
-      'This website does not collect personal data except when you voluntarily email us at support@ultraledgerdesk.com for software licensing or support.',
-      'For any privacy or data questions, contact support@ultraledgerdesk.com.',
+      'Desktop Software Data: LedgerDesk runs locally on your Windows desktop using offline SQLite storage. Your invoices, customer ledgers, and accounting entries stay on your own device and are never uploaded to external servers.',
+      `Customer & Form Information: We only receive personal information that you voluntarily submit through our Affiliate inquiry, Partner, or Contact forms (such as your name, email address, website/channel, and message) or when you email ${SITE_INFO.contactEmail}. We use this information solely to respond to your inquiry or provide product support.`,
+      'ClickBank Checkout Information: Paid software orders are processed by ClickBank as the authorized retailer. During checkout, billing, payment, and order confirmation information is collected and processed by ClickBank under ClickBank’s own privacy policy. LedgerDesk does not see or store your full payment card details.',
+      'Affiliate Tracking: When you visit LedgerDesk through a ClickBank affiliate link (HopLink), ClickBank may process referral attribution data so the referring affiliate is credited properly upon purchase.',
+      'Data Usage & Protection: We do not sell or rent customer contact information to third parties. Submitted inquiries are retained only as needed for support, partner communication, or legal obligations.',
+      `Contact Information: For privacy questions or data requests, contact ${SITE_INFO.contactEmail}. For payment/order data handled by ClickBank, visit ${CLICKBANK_CONFIG.orderSupportUrl}.`,
     ],
   },
   cookies: {
@@ -37,8 +43,11 @@ export const LEGAL_DOCS: Record<LegalDoc['id'], LegalDoc> = {
     title: 'Cookies Policy',
     updated: 'December 2026',
     points: [
-      'This website uses minimal browser local storage only to remember your Light/Dark/System theme preference.',
-      'We do not use third-party advertising trackers or behavioral tracking cookies.',
+      'Essential Storage & Cookies: This website uses minimal browser local storage solely to remember your Light/Dark/System theme preference. During checkout on ClickBank’s secure payment pages, ClickBank may use essential cookies required to process orders, prevent fraud, and manage subscriptions.',
+      'Analytics Cookies: This website does not currently load third-party analytics or behavioral advertising trackers. If analytics tools are introduced in the future, this policy will be updated to identify them.',
+      'Affiliate Tracking Cookies: If you arrive via a ClickBank affiliate link (HopLink), ClickBank may set tracking cookies to accurately attribute referred purchases in accordance with ClickBank’s policies.',
+      'User Consent & Controls: Because this site currently uses only essential theme storage without advertising trackers, no ad-consent banner is shown. If non-essential analytics or marketing cookies are added in the future, appropriate user consent controls will be provided where required by law. You can clear or disable cookies anytime in your browser settings, though disabling ClickBank cookies may affect affiliate attribution and checkout functionality.',
+      `Questions about this Cookies Policy can be directed to ${SITE_INFO.contactEmail}.`,
     ],
   },
   refund: {
@@ -46,9 +55,11 @@ export const LEGAL_DOCS: Record<LegalDoc['id'], LegalDoc> = {
     title: 'Refund Policy',
     updated: 'December 2026',
     points: [
-      'All software packages (Starter, Professional, and Enterprise) are billed in USD, with a 7-day free trial available before choosing a paid plan.',
-      'If you experience technical issues that cannot be resolved by our support team within 7 days of license activation, you may request a refund review by emailing support@ultraledgerdesk.com with your license details.',
-      'Once a license key is verified as deactivated, approved refunds are processed back to the original payment method.',
+      `Refund Guarantee Period: All paid LedgerDesk software packages (Starter, Professional, and Enterprise — Monthly and Yearly) are covered by a ${CLICKBANK_CONFIG.refundGuaranteeDays}-day money-back guarantee. This period is configured centrally to match ClickBank product settings (30 or 60 days — confirm your exact ClickBank product setting before launch).`,
+      'Free Trial First: A 7-day offline free trial is also available so you can install and evaluate LedgerDesk on Windows before purchasing a paid plan.',
+      `How to Request a Refund: You can request a refund within ${CLICKBANK_CONFIG.refundGuaranteeDays} days of purchase through ClickBank Order Support at ${CLICKBANK_CONFIG.orderSupportUrl} (using your order receipt email and order number), or by emailing ${SITE_INFO.contactEmail} with your order number and purchase email.`,
+      `Product Support vs. Order Support: For technical setup, installation, or license activation help, contact Product Support at ${SITE_INFO.contactEmail}. For billing, receipts, subscription cancellations, or refunds, use ClickBank Order Support at ${CLICKBANK_CONFIG.orderSupportUrl}.`,
+      'License Deactivation & Processing: Once a refund is approved and processed by ClickBank back to your original payment method, the associated LedgerDesk license key will be deactivated. Your locally stored SQLite business records on your Windows PC are preserved.',
     ],
   },
   terms: {
@@ -56,10 +67,14 @@ export const LEGAL_DOCS: Record<LegalDoc['id'], LegalDoc> = {
     title: 'Terms & Conditions',
     updated: 'December 2026',
     points: [
-      'LedgerDesk is licensed per company workspace or multi-company seat as specified in your selected USD package.',
-      'Unauthorized redistribution, reverse engineering, or bypassing Super Admin license controls is prohibited.',
-      'Users are responsible for maintaining regular local SQLite backups using the built-in Backup & Restore feature.',
-      'Support and licensing inquiries are handled via support@ultraledgerdesk.com.',
+      `ClickBank Retailer Information: ClickBank is the authorized retailer of paid LedgerDesk products on this site. CLICKBANK® is a registered trademark of Click Sales Inc., a Delaware corporation located at 1444 S. Entertainment Ave., Suite 410 Boise, ID 83709, USA. Charges appear on your bank or credit card statement as ${CLICKBANK_CONFIG.billingDescriptor}.`,
+      'Billing & Subscription Terms: Paid LedgerDesk plans (Starter, Professional, and Enterprise) are billed in USD on either a Monthly ($9.99, $19.99, $39.99) or Yearly ($99.99, $199.99, $399.99) cycle, as selected at checkout. Any applicable taxes are calculated by ClickBank during checkout.',
+      'Automatic Renewal: Monthly and Yearly subscriptions automatically renew at the end of each billing cycle at the stated plan rate unless canceled prior to renewal.',
+      `Cancellation Procedure: You may cancel your subscription at any time before your next billing date through ClickBank Order Support at ${CLICKBANK_CONFIG.orderSupportUrl} or by contacting ${SITE_INFO.contactEmail}.`,
+      `Refund Terms: Paid plans are covered by a ${CLICKBANK_CONFIG.refundGuaranteeDays}-day money-back guarantee matching our ClickBank product settings. See our Refund Policy for full instructions.`,
+      'Software License & Usage Terms: LedgerDesk is licensed per company workspace or multi-company seat as specified in your selected USD plan. After payment is confirmed, your license key and download instructions are delivered digitally to your purchase email. Unauthorized redistribution, reverse engineering, or bypassing Super Admin license controls is prohibited.',
+      'License Deactivation: If an order is refunded, the license key is deactivated upon refund completion. If a subscription is canceled, access remains active through the end of the current paid period and is then deactivated without deleting local SQLite records on your Windows PC.',
+      `Data Backups & Support: Users are responsible for maintaining regular local SQLite backups using the built-in Backup & Restore feature. Product Support: ${SITE_INFO.contactEmail} | Order Support: ${CLICKBANK_CONFIG.orderSupportUrl}.`,
     ],
   },
 };
@@ -94,7 +109,7 @@ export const PRODUCT_MODULES: ProductModuleCard[] = [
   {
     name: 'Dashboard & Financial Analytics',
     desc: 'Total sales, paid/pending invoices, outstanding payments, expenses, net profit & charts.',
-    image: '/images/image.png',
+    image: '/images/ledgerdesk-offline-architecture.jpg',
     status: 'Available',
   },
   {
@@ -125,8 +140,8 @@ export const EXTRA_GALLERY = [
     title: 'Expense, Tax & Paid Status Tracking',
   },
   {
-    src: '/images/image%20copy%206.png',
-    title: 'Multi-Company Isolation & Easy Setup',
+    src: '/images/ledgerdesk-offline-architecture.jpg',
+    title: 'Offline Windows Desktop & Local SQLite Architecture',
   },
 ];
 
@@ -161,7 +176,7 @@ export const BLOG_POSTS: BlogPost[] = [
     id: 'blog-super-admin',
     title: 'Centralized Super Admin Licensing Without Data Loss',
     tag: 'Licensing',
-    image: '/images/image%20copy%206.png',
+    image: '/images/ledgerdesk-offline-architecture.jpg',
     excerpt:
       'Control company activation, subscription expiry dates, and module access while preserving 100% of company records upon expiry.',
     details: [
@@ -226,7 +241,7 @@ export const BLOG_POSTS: BlogPost[] = [
     id: 'blog-backup-restore',
     title: 'Manual SQLite Backup, Restore & Integrity Checks',
     tag: 'Security',
-    image: '/images/image.png',
+    image: '/images/ledgerdesk-offline-architecture.jpg',
     excerpt:
       'Safeguard multi-year accounting records with custom backup locations, pre-restore confirmation, and database integrity verification.',
     details: [
@@ -266,7 +281,7 @@ export const USD_PACKAGES: UsdPackage[] = [
     monthlyPrice: '$9.99',
     monthlySub: 'or $99.99/year',
     yearlyPrice: '$99.99',
-    yearlySub: 'Billed yearly · 8.33/mo equivalent',
+    yearlySub: 'Billed yearly · $8.33/mo equivalent',
     limits: {
       companies: '1',
       staff: '2',
@@ -293,7 +308,7 @@ export const USD_PACKAGES: UsdPackage[] = [
     monthlyPrice: '$19.99',
     monthlySub: 'or $199.99/year',
     yearlyPrice: '$199.99',
-    yearlySub: 'Billed yearly · 16.67/mo equivalent',
+    yearlySub: 'Billed yearly · $16.67/mo equivalent',
     recommended: true,
     limits: {
       companies: '3',
@@ -321,7 +336,7 @@ export const USD_PACKAGES: UsdPackage[] = [
     monthlyPrice: '$39.99',
     monthlySub: 'or $399.99/year',
     yearlyPrice: '$399.99',
-    yearlySub: 'Billed yearly · 33.33/mo equivalent',
+    yearlySub: 'Billed yearly · $33.33/mo equivalent',
     limits: {
       companies: '10',
       staff: '30',

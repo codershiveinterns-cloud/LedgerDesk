@@ -1,13 +1,14 @@
 import { useState } from 'react';
 import {
+  AlertCircle,
   CheckCircle2,
-  DollarSign,
+  ExternalLink,
   Megaphone,
   Send,
   Share2,
   ShieldCheck,
-  TrendingUp,
 } from 'lucide-react';
+import { CLICKBANK_CONFIG } from '../config/clickbank';
 import { SITE_INFO } from '../config/release';
 
 interface AffiliatePageProps {
@@ -15,54 +16,44 @@ interface AffiliatePageProps {
 }
 
 const STATS = [
-  { value: '30% Commission', label: 'On every Starter, Pro & Enterprise referral' },
-  { value: '90-Day Window', label: 'Long attribution tracking per referred user' },
-  { value: '$9.99 – $399.99', label: 'USD Monthly & Yearly plans with 7-day trial' },
+  { value: 'Paused', label: 'Internal 30% / 90-day tracking paused to avoid conflicts' },
+  { value: 'ClickBank', label: 'All affiliate tracking handled via ClickBank HopLinks' },
+  { value: '$9.99 – $399.99', label: 'USD Monthly & Yearly plans with 7-day offline trial' },
 ];
 
 const STEPS = [
   {
     step: '01',
-    title: 'Join Affiliate Program',
-    desc: 'Submit your affiliate details below or email support@ultraledgerdesk.com to get approved.',
+    title: 'Join ClickBank Marketplace',
+    desc: 'Create or sign in to your free ClickBank Affiliate account to generate HopLinks.',
   },
   {
     step: '02',
-    title: 'Receive Links & Assets',
-    desc: 'Get your referral tracking link along with screenshots, banners & feature summaries.',
+    title: 'Use Official HopLinks',
+    desc: 'Promote LedgerDesk exclusively through ClickBank tracking links so commissions credit accurately.',
   },
   {
     step: '03',
-    title: 'Promote LedgerDesk',
-    desc: 'Share on your blog, YouTube channel, newsletter, or business software directory.',
+    title: 'Request Promo Assets',
+    desc: 'Use the optional form below or email support@ultraledgerdesk.com for Windows desktop screenshots.',
   },
   {
     step: '04',
-    title: 'Earn Commissions',
-    desc: 'Earn recurring USD commissions whenever referred users upgrade after their 7-day trial.',
+    title: 'ClickBank Payouts & Reporting',
+    desc: 'All attribution, sales tracking, and affiliate payouts are managed directly by ClickBank.',
   },
 ];
 
 const BENEFITS = [
   {
-    icon: TrendingUp,
-    title: 'High-Converting 7-Day Free Trial',
-    desc: 'Visitors can install LedgerDesk (.exe) and test everything for 7 days with no card required.',
+    icon: ShieldCheck,
+    title: 'Single Source of Tracking Truth',
+    desc: 'Pausing our standalone 30% / 90-day program ensures zero conflict with ClickBank HopLink attribution.',
   },
   {
     icon: Megaphone,
-    title: 'Ready-to-Use Promo Materials',
-    desc: 'Use official product screenshots, feature breakdowns, and USD pricing guides right away.',
-  },
-  {
-    icon: DollarSign,
-    title: 'Transparent USD Payouts',
-    desc: 'Clear commission tracking on Starter, Professional, and Enterprise Monthly & Yearly plans.',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Dedicated Partner Support',
-    desc: 'Direct email assistance for affiliates and content creators at support@ultraledgerdesk.com.',
+    title: 'Official Windows Promo Assets',
+    desc: 'Request clean offline LedgerDesk Windows screenshots and product summaries via support@ultraledgerdesk.com.',
   },
 ];
 
@@ -84,6 +75,41 @@ export function AffiliatePage({ onNotify }: AffiliatePageProps) {
 
   return (
     <div className="w-full space-y-10">
+      {/* Program Status Notice */}
+      <section
+        className="rounded-xl border p-4 sm:p-5 flex items-start gap-3.5 text-xs sm:text-sm"
+        style={{
+          backgroundColor: 'var(--bg-band-blue)',
+          borderColor: 'var(--border-default)',
+        }}
+      >
+        <AlertCircle className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" aria-hidden="true" />
+        <div className="space-y-1">
+          <div className="font-bold">Important Notice: Internal Affiliate Program Paused</div>
+          <p style={{ color: 'var(--text-secondary)' }}>
+            Our previous standalone 30% commission / 90-day tracking program is currently paused and kept separate from ClickBank to prevent any tracking or attribution conflicts. Affiliates should promote <strong>{SITE_INFO.softwareName}</strong> exclusively through the{' '}
+            <a
+              href="https://www.clickbank.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-600 dark:text-blue-400 font-semibold hover:underline"
+            >
+              ClickBank Affiliate Program
+            </a>{' '}
+            using official HopLinks. For order support visit{' '}
+            <a
+              href={CLICKBANK_CONFIG.orderSupportUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-600 dark:text-blue-400 font-semibold hover:underline"
+            >
+              clkbank.com
+            </a>
+            .
+          </p>
+        </div>
+      </section>
+
       {/* Hero */}
       <section
         className="card-surface rounded-2xl border p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
@@ -92,31 +118,44 @@ export function AffiliatePage({ onNotify }: AffiliatePageProps) {
         <div className="lg:col-span-7 space-y-4">
           <span className="inline-flex items-center gap-2 rounded-full bg-blue-600/10 border border-blue-600/30 px-3 py-1 text-xs font-semibold text-blue-700 dark:text-blue-300">
             <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>{SITE_INFO.softwareName} Affiliate Program</span>
+            <span>{SITE_INFO.softwareName} via ClickBank Affiliate Program</span>
           </span>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-            Promote {SITE_INFO.softwareName} &amp; Earn{' '}
-            <span className="text-blue-600 dark:text-blue-400">30% Commission</span> on Every License
+            Promote {SITE_INFO.softwareName} Through{' '}
+            <span className="text-blue-600 dark:text-blue-400">ClickBank</span>
           </h1>
           <p className="text-sm sm:text-base max-w-2xl leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-            Recommend reliable offline GST invoicing and double-entry accounting software to businesses, bloggers, and accountants—and earn USD commissions on every subscription.
+            Recommend reliable offline Windows GST invoicing and double-entry accounting software to businesses, bloggers, and accountants using official ClickBank HopLinks—completely unified with ClickBank tracking and payouts.
           </p>
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <a
-              href="#affiliate-apply"
+              href="https://www.clickbank.com"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-5 py-3 shadow-xs transition-colors"
             >
-              <span>Become an Affiliate</span>
+              <span>Go to ClickBank Affiliate Portal</span>
+              <ExternalLink className="w-4 h-4" aria-hidden="true" />
+            </a>
+            <a
+              href="#affiliate-apply"
+              className="inline-flex items-center gap-2 rounded-xl border text-sm font-semibold px-5 py-3 hover:bg-slate-500/10 transition-colors"
+              style={{ borderColor: 'var(--border-strong)' }}
+            >
+              <span>Request Promo Assets</span>
             </a>
           </div>
         </div>
 
         <div className="lg:col-span-5">
-          <div className="rounded-xl border bg-white p-3 shadow-sm" style={{ borderColor: 'var(--border-default)' }}>
+          <div
+            className="rounded-xl border bg-white p-3 shadow-sm overflow-hidden"
+            style={{ borderColor: 'var(--border-default)' }}
+          >
             <img
-              src="/images/image%20copy%206.png"
-              alt="LedgerDesk Affiliate program centralized benefits"
-              className="w-full h-56 object-contain rounded"
+              src="/images/ledgerdesk-offline-architecture.jpg"
+              alt="LedgerDesk offline Windows desktop multi-company accounting architecture illustration"
+              className="w-full h-56 sm:h-64 object-contain rounded block"
             />
           </div>
         </div>
@@ -191,14 +230,14 @@ export function AffiliatePage({ onNotify }: AffiliatePageProps) {
         style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
       >
         <div className="lg:col-span-5 space-y-3">
-          <h2 className="text-xl font-bold">Apply as an Affiliate</h2>
+          <h2 className="text-xl font-bold">Affiliate Inquiry / Promo Assets</h2>
           <p className="text-xs sm:text-sm" style={{ color: 'var(--text-secondary)' }}>
-            Send your channel or website details to join the {SITE_INFO.softwareName} affiliate program.
+            Need clean screenshots or product details for your ClickBank promotions? Submit this form to contact our team directly. (Submitting this form is separate from ClickBank account signup &amp; HopLink tracking.)
           </p>
           <ul className="space-y-2 text-xs" style={{ color: 'var(--text-secondary)' }}>
             {[
-              'No joining fee or minimum audience threshold',
-              'Promotional screenshots & copy included',
+              'Official Windows desktop screenshots & copy',
+              'Separate from ClickBank HopLink tracking',
               `Direct contact: ${SITE_INFO.contactEmail}`,
             ].map((item) => (
               <li key={item} className="flex items-center gap-2">
@@ -266,7 +305,7 @@ export function AffiliatePage({ onNotify }: AffiliatePageProps) {
             className="inline-flex items-center gap-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-5 py-2.5 cursor-pointer"
           >
             <Send className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Submit Affiliate Application</span>
+            <span>Send Affiliate Inquiry</span>
           </button>
         </form>
       </section>

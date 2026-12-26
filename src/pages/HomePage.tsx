@@ -23,6 +23,7 @@ import type { AppRoute } from '../types/routes';
 interface HomePageProps {
   onNavigate: (route: AppRoute) => void;
   onZoomImage: (img: { src: string; title: string }) => void;
+  onDownloadNotify: () => void;
 }
 
 const TRUST_STATS = [
@@ -65,8 +66,8 @@ const FEATURE_ROWS = [
     badge: 'Multi-Company & Licensing',
     title: 'Isolated Company Workspaces & Super Admin License Control',
     desc: 'Operate multiple isolated businesses cleanly while controlling activation dates, subscription expiry, and enabled modules from one Super Admin panel.',
-    image: '/images/image%20copy%206.png',
-    imageAlt: 'LedgerDesk multi-company isolation and Super Admin architecture',
+    image: '/images/ledgerdesk-offline-architecture.jpg',
+    imageAlt: 'LedgerDesk offline Windows desktop multi-company isolation and local SQLite architecture illustration',
     bullets: [
       'Strict tenant isolation for logos, GSTIN/PAN, bank details & ledgers',
       'Set expiry dates, extend subscriptions, or toggle specific modules',
@@ -172,6 +173,7 @@ const FAQS = [
 export function HomePage({
   onNavigate,
   onZoomImage,
+  onDownloadNotify,
 }: HomePageProps) {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
@@ -200,14 +202,16 @@ export function HomePage({
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <button
-                type="button"
-                onClick={() => onNavigate('/packages')}
+              <a
+                href={SITE_INFO.directExeUrl}
+                download={SITE_INFO.exeFilename}
+                rel="noopener noreferrer"
+                onClick={onDownloadNotify}
                 className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-5 py-3.5 shadow-sm transition-colors cursor-pointer"
               >
                 <Sparkles className="w-4 h-4" aria-hidden="true" />
                 <span>Start 7-day Free Trial</span>
-              </button>
+              </a>
 
               <button
                 type="button"
@@ -236,20 +240,20 @@ export function HomePage({
               type="button"
               onClick={() =>
                 onZoomImage({
-                  src: '/images/image.png',
-                  title: `${SITE_INFO.softwareName} — Analytics & Billing Overview`,
+                  src: '/images/ledgerdesk-offline-architecture.jpg',
+                  title: `${SITE_INFO.softwareName} — Offline Windows Desktop Architecture`,
                 })
               }
               className="w-full rounded-2xl border bg-white p-3.5 shadow-md cursor-pointer group text-left"
               style={{ borderColor: 'var(--border-default)' }}
             >
               <img
-                src="/images/image.png"
-                alt="LedgerDesk sales, purchase, expense, and outstanding dashboard"
+                src="/images/ledgerdesk-offline-architecture.jpg"
+                alt="LedgerDesk offline Windows desktop architecture illustration showing Local SQLite, multi-company isolation, and Super Admin security"
                 className="w-full h-auto rounded-lg object-contain"
               />
               <span className="mt-2.5 flex items-center justify-between text-xs text-slate-700 px-1">
-                <span className="font-semibold">Live Dashboard &amp; Outstanding Overview</span>
+                <span className="font-semibold">Offline Windows Desktop Architecture (Local SQLite)</span>
                 <span className="inline-flex items-center gap-1 text-blue-600 font-semibold">
                   <ZoomIn className="w-3.5 h-3.5" aria-hidden="true" />
                   Zoom

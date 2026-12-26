@@ -7,6 +7,43 @@ interface LegalPageProps {
   onNavigate: (route: AppRoute) => void;
 }
 
+function renderRichText(text: string) {
+  const pattern = /(https?:\/\/[^\s,);]+|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g;
+  const parts = text.split(pattern);
+
+  return parts.map((part, idx) => {
+    if (/^https?:\/\//.test(part)) {
+      const cleanUrl = part.replace(/\.+$/, '');
+      const trailing = part.slice(cleanUrl.length);
+      return (
+        <span key={idx}>
+          <a
+            href={cleanUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-blue-600 dark:text-blue-400 font-semibold hover:underline break-all"
+          >
+            {cleanUrl}
+          </a>
+          {trailing}
+        </span>
+      );
+    }
+    if (/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(part)) {
+      return (
+        <a
+          key={idx}
+          href={`mailto:${part}`}
+          className="text-blue-600 dark:text-blue-400 font-semibold hover:underline"
+        >
+          {part}
+        </a>
+      );
+    }
+    return <span key={idx}>{part}</span>;
+  });
+}
+
 export function LegalPage({ doc, onNavigate }: LegalPageProps) {
   return (
     <div className="w-full space-y-6">
@@ -34,7 +71,7 @@ export function LegalPage({ doc, onNavigate }: LegalPageProps) {
           {doc.points.map((pt) => (
             <li key={pt} className="flex items-start gap-2.5">
               <CheckCircle2 className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-1" aria-hidden="true" />
-              <span>{pt}</span>
+              <span>{renderRichText(pt)}</span>
             </li>
           ))}
         </ul>
