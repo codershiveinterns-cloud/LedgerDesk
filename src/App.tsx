@@ -67,19 +67,7 @@ export function App() {
       setCurrentRoute(normalizeRoute(window.location.pathname));
     };
     window.addEventListener('popstate', onPopState);
-    if (currentRoute === '/sales') {
-    return (
-      <>
-        <SalesPage onNavigate={navigate} onDownloadNotify={handleDownloadNotify} />
-        <ToastRegion
-          toasts={toasts}
-          onDismiss={(id) => setToasts((prev) => prev.filter((t) => t.id !== id))}
-        />
-      </>
-    );
-  }
-
-  return () => window.removeEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
   useEffect(() => {
@@ -105,19 +93,7 @@ export function App() {
       }
     };
     window.addEventListener('storage', onStorage);
-    if (currentRoute === '/sales') {
-    return (
-      <>
-        <SalesPage onNavigate={navigate} onDownloadNotify={handleDownloadNotify} />
-        <ToastRegion
-          toasts={toasts}
-          onDismiss={(id) => setToasts((prev) => prev.filter((t) => t.id !== id))}
-        />
-      </>
-    );
-  }
-
-  return () => window.removeEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
   }, []);
 
   function handleFooterLink(e: React.MouseEvent<HTMLAnchorElement>, route: AppRoute) {
